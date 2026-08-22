@@ -14,7 +14,7 @@ workflow).
 
 ```yaml
 - name: Download a Raspberry Pi OS image
-  uses: ethanjli/cached-download-action@v0.1.3
+  uses: ethanjli/cached-download-action@v0.1.4
   with:
     url: https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2024-03-15/2024-03-15-raspios-bookworm-arm64-lite.img.xz
     destination: /tmp/downloads-cache/2024-03-15-raspios-bookworm-arm64-lite.img.xz
@@ -24,7 +24,7 @@ workflow).
 
 ```yaml
 - name: Download a Raspberry Pi OS image
-  uses: ethanjli/cached-download-action@v0.1.3
+  uses: ethanjli/cached-download-action@v0.1.4
   with:
     url: https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2024-03-15/2024-03-15-raspios-bookworm-arm64-lite.img.xz
     destination: /tmp/downloads-cache/2024-03-15-raspios-bookworm-arm64-lite.img.xz
@@ -39,10 +39,8 @@ Inputs:
 |---------------------------|----------------|----------------------|----------------------------------------------------------------------------------------------------|
 | `url`                     | HTTP(S) url    | yes                  | URL of the file to download.                                                                       |
 | `destination`             | file path      | yes                  | Path to load the cached file from, or save the downloaded file to.                                 |
-| `cache-key`               | string         | no (default ``)      | An explicit key for a cache entry.                                                                 |
+| `cache-key`               | string         | no (defaults to url) | An explicit key for a cache entry.                                                                 |
 | `enable-cross-os-archive` | boolean        | no (default `false`) | See `enableCrossOsArchive` input in [actions/cache](https://github.com/marketplace/actions/cache). |
-
-- If `cache-key` is empty, then the `url` input will be used as the cache key instead.
 
 Outputs:
 
